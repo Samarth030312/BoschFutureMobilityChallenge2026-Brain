@@ -140,6 +140,19 @@ The firmware applies a 500 ms command-silence deadman: if `/control/command` sto
 
 See `docs/hardware/hardware_overview.md` for the topology, USB layout, TF tree, and component list. Mechanical drawings and wiring harnesses are out of scope for this software repository.
 
+## What you can learn here
+
+A complete ROS 2 Humble autonomy stack running on an NVIDIA Jetson Orin Nano, in C++:
+
+- **Perception** — image preprocessing, lane geometry, free-space, object detection (TensorRT) and tracking.
+- **Planning** — behavior, global and local path planners with a mission supervisor.
+- **Fusion** — EKF localization, drift estimation and a TF2 tree.
+- **Safety** — a supervisor with watchdog and emergency-stop in front of actuation.
+- **Integration** — a micro-ROS / XRCE-DDS bridge over UART to the companion STM32 firmware.
+
+A reference for anyone building a small ROS 2 autonomous vehicle. The deployed launch is
+`system_bringup/launch/race_day.launch.py`.
+
 ## License
 
 This project is licensed under the Apache License, Version 2.0. See `LICENSE`.
